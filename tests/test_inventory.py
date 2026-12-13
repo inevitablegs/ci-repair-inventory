@@ -1,4 +1,6 @@
-from inventory import Item, low_stock, total_value
+import json
+
+from inventory import Item, low_stock, normalise_sku, to_json, total_value
 
 ITEMS = [Item("A-1", "Bolt", 100, 0.25), Item("B-2", "Nut", 3, 0.10), Item("C-3", "Washer", 0, 0.05)]
 
@@ -9,3 +11,11 @@ def test_total_value():
 
 def test_low_stock():
     assert low_stock(ITEMS) == ["B-2", "C-3"]
+
+
+def test_to_json():
+    assert json.loads(to_json(ITEMS[:1])) == [{"name": "Bolt", "quantity": 100, "sku": "A-1", "unit_price": 0.25}]
+
+
+def test_normalise_sku():
+    assert normalise_sku("  a-1 ") == "A-1"

@@ -16,3 +16,13 @@ def total_value(items):
 
 def low_stock(items, threshold=5):
     return [i.sku for i in items if i.quantity < threshold]
+
+
+def to_json(items):
+    """Serialise the inventory for the REST API."""
+    return json.dumps([asdict(i) for i in items], sort_keys=True)
+
+
+def normalise_sku(sku):
+    """SKUs are stored upper-case without surrounding whitespace."""
+    return sku.strip().uper()
