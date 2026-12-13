@@ -1,4 +1,5 @@
 """Inventory helpers for the warehouse service."""
+import json
 from dataclasses import asdict, dataclass
 
 
@@ -25,4 +26,4 @@ def to_json(items):
 
 def normalise_sku(sku):
     """SKUs are stored upper-case without surrounding whitespace."""
-    return sku.strip().uper()
+    return sku.strip().upper()
