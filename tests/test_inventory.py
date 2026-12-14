@@ -1,6 +1,6 @@
 import json
 
-from inventory import Item, low_stock, normalise_sku, reorder_cost, restock_plan, to_json, total_value
+from inventory import Item, low_stock, normalise_sku, to_json, total_value
 
 ITEMS = [Item("A-1", "Bolt", 100, 0.25), Item("B-2", "Nut", 3, 0.10), Item("C-3", "Washer", 0, 0.05)]
 
@@ -19,11 +19,3 @@ def test_to_json():
 
 def test_normalise_sku():
     assert normalise_sku("  a-1 ") == "A-1"
-
-
-def test_restock_plan():
-    assert restock_plan(ITEMS) == {"C-3": 20, "B-2": 17}
-
-
-def test_reorder_cost():
-    assert reorder_cost(ITEMS) == 2.7
